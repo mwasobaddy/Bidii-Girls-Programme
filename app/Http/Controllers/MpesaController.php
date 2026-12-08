@@ -39,9 +39,11 @@ class MpesaController extends Controller
 
             return response()->json($response->json(), $response->status());
         } catch (\Exception $e) {
+            report($e);
+
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to initiate payment: '.$e->getMessage(),
+                'message' => 'Failed to initiate payment.',
             ], 500);
         }
     }
