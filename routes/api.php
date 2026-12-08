@@ -126,6 +126,7 @@ Route::delete('/gallery/{name}', [GalleryController::class, 'destroy'])->middlew
 
 // Mpesa routes
 Route::prefix('mpesa')->group(function () {
-    Route::post('/initiate', [MpesaController::class, 'initiate']);
+    // The donation form is public. Keep a low per-IP limit.
+    Route::post('/initiate', [MpesaController::class, 'initiate'])->middleware('throttle:10,1');
     Route::post('/callback', [MpesaController::class, 'callback']);
 });
