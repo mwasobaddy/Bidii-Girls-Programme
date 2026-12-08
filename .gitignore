@@ -2,3 +2,4 @@
 node_modules/
 # Ignore frontend build output
 public/build/
+config.bat
