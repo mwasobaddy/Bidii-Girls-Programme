@@ -44,7 +44,7 @@ Requirements: PHP 8.2, Composer, Node 20 or newer, and MySQL.
 
 ```bash
 composer install
-touch .env   # add the standard Laravel keys and your database values
+cp .env.example .env
 php artisan key:generate
 php artisan jwt:secret
 php artisan migrate
@@ -53,15 +53,13 @@ npm run build
 composer run dev
 ```
 
-Set `APP_URL`, the `DB_*` values and mail settings in `.env`.
-
-The repository does not currently include a `.env.example`, so create one from a standard Laravel 11 install and add `JWT_SECRET` before running the API. This is one of the first things to fix before the project is shared more widely.
+Set `APP_URL`, the `DB_*` values, mail settings, `HASHBACK_API_KEY` and `HASHBACK_ACCOUNT_ID` in `.env`.
 
 ## Donations
 
-`POST /api/mpesa/initiate` validates the amount, phone number and reference, then sends an STK request to HashBack. The callback endpoint is still a placeholder: it acknowledges the request but does not update a donation record or reconcile the payment.
+`POST /api/mpesa/initiate` validates the amount, phone number and reference, then sends an STK request to HashBack. The key and account ID are read from `HASHBACK_API_KEY` and `HASHBACK_ACCOUNT_ID` on the server. The browser sends only the amount, phone number and reference. Never commit the credentials.
 
-Do not treat the donation flow as production-ready until the callback verifies the provider response, updates the ledger and is covered by tests.
+The callback endpoint returns 501 until it can verify the provider response, update the donation ledger and reconcile the payment. Do not treat the donation flow as production-ready before that.
 
 ## Tests
 
@@ -74,9 +72,8 @@ The suite currently contains the Laravel defaults plus authentication and profil
 ## Limitations
 
 - No public URL is configured.
-- The M-Pesa callback is a stub, so payments are not reconciled.
-- The M-Pesa integration still needs its credentials moved into environment variables and its callback completed before deployment.
-- No `.env.example` is committed.
+- The M-Pesa callback is a stub and returns 501 until it is implemented.
+- The HashBack key is read from `.env`. Rotate any key that was ever committed; never put a real key back in the repository.
 - Image optimisation is only partly implemented.
 
 ## Author

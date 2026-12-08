@@ -86,8 +86,6 @@ export function DonateButton({ className, size = "lg" }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          api_key: "h255154yefZMp",
-          account_id: "HP409133",
           amount: amount,
           msisdn: formattedPhone,
           reference: reference,

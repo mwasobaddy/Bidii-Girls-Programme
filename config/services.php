@@ -28,6 +28,11 @@ return [
         'key' => env('RESEND_KEY'),
     ],
 
+    'hashback' => [
+        'api_key' => env('HASHBACK_API_KEY'),
+        'account_id' => env('HASHBACK_ACCOUNT_ID'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

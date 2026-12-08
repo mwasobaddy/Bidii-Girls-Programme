@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class MpesaController extends Controller
 {
@@ -15,21 +16,32 @@ class MpesaController extends Controller
             'reference' => 'required|string',
         ]);
 
+        $apiKey = config('services.hashback.api_key');
+        $accountId = config('services.hashback.account_id');
+
+        if (! is_string($apiKey) || $apiKey === '' || ! is_string($accountId) || $accountId === '') {
+            return response()->json([
+                'success' => false,
+                'message' => 'M-Pesa is not configured.',
+            ], 503);
+        }
+
         $payload = [
-            'api_key' => 'h255154yefZMp',
-            'account_id' => 'HP409133',
+            'api_key' => $apiKey,
+            'account_id' => $accountId,
             'amount' => $validated['amount'],
             'msisdn' => $validated['msisdn'],
             'reference' => $validated['reference'],
         ];
 
         try {
-            $response = \Http::post('https://api.hashback.co.ke/initiatestk', $payload);
+            $response = Http::post('https://api.hashback.co.ke/initiatestk', $payload);
+
             return response()->json($response->json(), $response->status());
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to initiate payment: ' . $e->getMessage(),
+                'message' => 'Failed to initiate payment: '.$e->getMessage(),
             ], 500);
         }
     }
@@ -37,7 +49,7 @@ class MpesaController extends Controller
     // POST /api/mpesa/callback
     public function callback(Request $request)
     {
-        // Placeholder: Implement M-Pesa callback handling logic here
-        return response()->json(['message' => 'M-Pesa callback received (mock)'], 200);
+        // Placeholder: implement the provider callback and ledger update before going live.
+        return response()->json(['message' => 'M-Pesa callback is not implemented.'], 501);
     }
 }
