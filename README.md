@@ -57,9 +57,9 @@ Set `APP_URL`, the `DB_*` values, mail settings, `HASHBACK_API_KEY` and `HASHBAC
 
 ## Donations
 
-`POST /api/mpesa/initiate` validates the amount, phone number and reference, then sends an STK request to HashBack. The key and account ID are read from `HASHBACK_API_KEY` and `HASHBACK_ACCOUNT_ID` on the server. The browser sends only the amount, phone number and reference. Never commit the credentials.
+`POST /api/mpesa/initiate` validates the amount, phone number and reference, then sends an STK request to HashBack. The `account_id` is public. The `api_key` is secret and is read from `HASHBACK_API_KEY` on the server. The browser sends only the amount, phone number and reference. Never commit the key.
 
-The callback endpoint returns 501 until it can verify the provider response, update the donation ledger and reconcile the payment. Do not treat the donation flow as production-ready before that.
+HashBack charges for every prompt that reaches a phone, so the endpoint is rate limited and should be monitored even when a payer cancels. The callback endpoint returns 501 until it can verify the provider response, update the donation ledger and reconcile the payment. Do not treat the donation flow as production-ready before that.
 
 ## Tests
 
