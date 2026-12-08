@@ -75,7 +75,7 @@ The suite currently contains the Laravel defaults plus authentication and profil
 
 - No public URL is configured.
 - The M-Pesa callback is a stub, so payments are not reconciled.
-- Provider credentials are currently written into the controller instead of configuration. Move them to environment variables and rotate the exposed key before any further deployment.
+- The M-Pesa integration still needs its credentials moved into environment variables and its callback completed before deployment.
 - No `.env.example` is committed.
 - Image optimisation is only partly implemented.
 
